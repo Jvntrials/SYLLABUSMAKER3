@@ -14,6 +14,7 @@ import { ReferencesDisplay } from './components/ReferencesDisplay';
 import { SyllabusUploader } from './components/SyllabusUploader';
 import { ViewToggle } from './components/ViewToggle';
 import { ReanalyzeButton } from './components/ReanalyzeButton';
+import { NewSyllabusButton } from './components/NewSyllabusButton';
 
 const App: React.FC = () => {
   const [apiKey, setApiKey] = useState('');
@@ -187,6 +188,18 @@ const App: React.FC = () => {
     });
   }, []);
 
+  const handleNewSyllabus = useCallback(() => {
+    if (window.confirm("Are you sure you want to start a new syllabus? All current data will be cleared from this session.")) {
+        setSubjectTitle('');
+        setCourseDescription('');
+        setNumWeeks(12);
+        setOriginalSyllabusData(null);
+        setCurrentSyllabusData(null);
+        setError(null);
+        setViewMode('current');
+    }
+  }, []);
+
   const handleExport = () => {
     const dataToExport = viewMode === 'original' ? originalSyllabusData : currentSyllabusData;
     if (dataToExport) {
@@ -266,6 +279,7 @@ const App: React.FC = () => {
                       <DownloadIcon />
                       Export to .xlsx
                     </button>
+                    <NewSyllabusButton onNewSyllabus={handleNewSyllabus} />
                   </div>
                 </div>
               </div>
